@@ -1,0 +1,13 @@
+{
+  "name": "filerang-local-webapp",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local Downloads review webapp with evidence-gated Gemini analysis",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "start": "node prototype/lookup-server.js",
+    "start:live": "node prototype/start-live.js",
+    "test": "node --test prototype/test-abstention-v2.js prototype/test-identity-v3-1.js prototype/test-identity-v3.js prototype/test-lookup-server.js prototype/test-lookup-ui.js prototype/test-model-evaluation.js prototype/test-local-files.js prototype/test-webapp.js",
+    "package": "node prototype/package-webapp.js"
+  }
+}

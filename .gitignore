@@ -7,3 +7,6 @@
 # Dependencies and machine output.
 node_modules/
 *.log
+
+# Local distributable bundles.
+/artifacts/

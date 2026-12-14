@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const {analyzeIdentity} = require('./gemini-identity-v3-1');
 const {applyExplicitIdentityCheck} = require('./explicit-identity-evidence-v3-1');
 const {describe} = require('./topic-analysis');
+const {createWorkspace} = require('./local-files');
 const fresh = require('./fixtures/identity-v3-pairs.json');
 const regression = require('./fixtures/fresh-pairs.json');
 const abstention = require('./fixtures/abstention-v2-pairs.json');
@@ -25,6 +26,7 @@ const publicResult = (result, pair, mode) => ({
   downloadSubject: describe(pair.download).subject, backupSubject: describe(pair.backup).subject
 });
 function createLookupServer(options = {}) {
+  const workspace = createWorkspace(options.workspaceOptions);
   const token = crypto.randomBytes(32).toString('hex');
   const liveEnabled = options.liveEnabled ?? Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL);
   let busy = false, lastLive = 0;
@@ -42,12 +44,12 @@ function createLookupServer(options = {}) {
     if (req.method === 'GET' && req.url === '/api/setup') {
       send(200, {token, liveEnabled, samples, practice: require('./lookup-practice.json')}); return;
     }
-    const assets = {'/': ['lookup-ui.html', 'text/html'], '/lookup-ui.js': ['lookup-ui.js', 'text/javascript'], '/lookup-ui.css': ['lookup-ui.css', 'text/css']};
+    const assets = {'/': ['webapp.html', 'text/html'], '/demo': ['lookup-ui.html', 'text/html'], '/lookup-ui.js': ['lookup-ui.js', 'text/javascript'], '/lookup-ui.css': ['lookup-ui.css', 'text/css'], '/webapp.js': ['webapp.js', 'text/javascript'], '/webapp.css': ['webapp.css', 'text/css'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'], '/icon.svg': ['icon.svg', 'image/svg+xml'], '/service-worker.js': ['service-worker.js', 'text/javascript']};
     if (req.method === 'GET' && Object.hasOwn(assets, req.url)) {
       const [file, type] = assets[req.url];
       send(200, fs.readFileSync(path.join(__dirname, file), 'utf8'), type); return;
     }
-    if (req.method !== 'POST' || req.url !== '/api/analyze') { send(404, {error: 'Not found'}); return; }
+    if (req.method !== 'POST' || !['/api/analyze','/api/workspace/pick','/api/workspace/connect','/api/workspace/cancel-picker','/api/workspace/disconnect','/api/workspace/refresh','/api/workspace/compare','/api/workspace/read','/api/workspace/recycle'].includes(req.url)) { send(404, {error: 'Not found'}); return; }
     if (req.headers['x-filerang-token'] !== token || req.headers['content-type'] !== 'application/json') {
       send(403, {error: 'Reload the prototype before analyzing.'}); return;
     }
@@ -61,6 +63,21 @@ function createLookupServer(options = {}) {
       }
       input = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     } catch { send(400, {error: 'Invalid comparison request.'}); return; }
+    if (req.url.startsWith('/api/workspace/')) {
+      try {
+        let data;
+        if (req.url.endsWith('/pick')) data = await workspace.pick(input?.role);
+        else if (req.url.endsWith('/connect')) data = await workspace.pick(input?.role, input?.folderPath ?? '');
+        else if (req.url.endsWith('/cancel-picker')) data = workspace.cancelPicker();
+        else if (req.url.endsWith('/disconnect')) data = workspace.disconnect();
+        else if (req.url.endsWith('/refresh')) data = await workspace.refresh();
+        else if (req.url.endsWith('/compare')) data = await workspace.compare(input?.downloadId, input?.backupId);
+        else if (req.url.endsWith('/read')) data = await workspace.inspect(input?.downloadId);
+        else data = await workspace.recycle(input || {});
+        send(200, data);
+      } catch (error) {send(400, {error: error.message});}
+      return;
+    }
     const pair = {download: input?.download, backup: input?.backup};
     if (!['saved', 'live'].includes(input?.mode) || Object.values(pair).some(s => typeof s !== 'string' || !s.trim() || s.length > 12000)) {
       send(400, {error: 'Provide two notes of 1–12,000 characters and choose an analysis mode.'}); return;
@@ -83,11 +100,13 @@ function createLookupServer(options = {}) {
     } finally { busy = false; }
   });
 }
-if (require.main === module) {
+function startLookupServer(options = {}) {
   const port = Number(process.env.FILERANG_PORT || 4317);
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid FILERANG_PORT');
-  const server = createLookupServer();
+  const server = createLookupServer(options);
   server.on('error', () => { console.error('Cannot start the lookup prototype. Check whether its port is already in use.'); process.exitCode = 1; });
   server.listen(port, '127.0.0.1', () => console.log(`FileRang prototype: http://127.0.0.1:${port}\nSaved examples make no API calls. Stop with Ctrl+C.`));
+  return server;
 }
-module.exports = {createLookupServer};
+if (require.main === module) startLookupServer();
+module.exports = {createLookupServer, startLookupServer};

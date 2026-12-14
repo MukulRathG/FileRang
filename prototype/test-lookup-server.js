@@ -70,3 +70,16 @@ test('provider failures return a safe error and never a successful abstention', 
   const response = await post({...setup.samples[0], mode: 'live'});
   assert.equal(response.status, 502); assert.ok(!(await response.text()).includes('private-key'));
 });
+test('workspace APIs share request authorization and never accept arbitrary filesystem paths', async t => {
+  let picks=0;
+  const {base,setup} = await launch(t,{workspaceOptions:{pickFolder:async()=>{picks++;return null;}}});
+  const call = (route,body,token=setup.token) => fetch(base+'/api/workspace/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-FileRang-Token':token},body:JSON.stringify(body)});
+  assert.equal((await call('pick',{role:'downloads'},'')).status,403); assert.equal(picks,0);
+  assert.equal((await call('pick',{role:'arbitrary-path'})).status,400); assert.equal(picks,0);
+  assert.equal((await call('pick',{role:'downloads'})).status,200); assert.equal(picks,1);
+  assert.equal((await call('read',{downloadId:'C:\\Windows\\secrets.txt'})).status,400);
+  assert.equal((await call('recycle',{ticket:'invented',confirm:true})).status,400);
+  const manifest = await fetch(base+'/manifest.webmanifest'); assert.equal(manifest.status,200);
+  assert.equal((await manifest.json()).display,'standalone');
+  assert.equal((await fetch(base+'/demo')).status,200);
+});

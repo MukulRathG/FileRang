@@ -1,5 +1,7 @@
 # Gemini lookup UI
 
+The main `/` page is now the [local webapp](LOCAL-WEBAPP.md) with Locations and Delete Downloads. The saved Gemini trial described below remains at `/demo`. Use `npm start` for local review or `npm run start:live` for optional Gemini analysis.
+
 Run from `D:\SOLO_Project\FileRang` with Node.js 20 or newer. No dependencies or install step are needed.
 
 ```powershell
