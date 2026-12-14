@@ -1,0 +1,1023 @@
+{
+  "metadata": {
+    "experiment": "abstention-v2",
+    "created": "2026-12-14T05:19:48.302Z",
+    "hashes": {
+      "model-prompt-v2.txt": "d6e490bf9e2f037aba25a609d68cd187c4a66affe8efa26a73e8ac4688e42c68",
+      "identity-evidence.js": "202c5502769c038452cf1638653dfacbc94976b866090c412488a7db7c23ba50",
+      "fixtures/abstention-v2-pairs.json": "8c7440f77b605953b6a6dbdcf05324c04949c647fd2359df6caecf30bcacecfa",
+      "fixtures/abstention-v2-answers.json": "3a9673d681dfd7dd85ee504f0ac43999690b7c050708597ccd3142adcb03fe47",
+      "fixtures/fresh-pairs.json": "2c3a58dfe014633891bf93e59bd91820f1de4cd27c4845461cec6331924f88f6",
+      "fixtures/fresh-answers.json": "6726cad60859f4e3871b85fa6f342a85fd43a4ed1ae5abd1259d8fc943dc0339",
+      "comparison-gemini.json": "5364e5857a3c014f7b6c0f6e8f19f23134d32ed32cf1c7dff48c4b1c1fa9d23d"
+    },
+    "modelRequested": "gemini-3.5-flash-lite",
+    "liveModelRun": true,
+    "paceMs": 4500,
+    "notes": [
+      "Regression examples are prompt-development checks.",
+      "Fresh dummy cases were authored by the same assistant before the run; they are not independent validation.",
+      "Raw model judgments and post-check judgments are reported separately.",
+      "Confidence is self-reported; downgrade confidence is a conservative fallback."
+    ],
+    "adapterSha256": "bb4d9805ab6d68cdf7d9bad8309e6164012277023b15b8112fd82ee407851a9e"
+  },
+  "originalRegression": [
+    {
+      "id": "p11",
+      "relation": "related",
+      "identity": "different_note",
+      "confidence": "high",
+      "explanation": "The download note focuses solely on calibration and comparing the observed positive fraction with scores. The backup note describes two distinct tasks, the first involving calibration and observed positive rates, and the second involving a cutoff using precision and recall. Because the backup contains an entirely separate second task and indicates these are independent exercises, they are different notes despite the overlapping domain.",
+      "downloadEvidence": [
+        "Use calibration to compare the observed positive fraction with scores."
+      ],
+      "backupEvidence": [
+        "First task: use calibration and the observed positive rate to assess probabilities. Second task: choose a cutoff using precision and recall."
+      ],
+      "latencyMs": 1067,
+      "responseId": "8ngfa4HPEryijuMPmI-vqAY",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 340,
+        "candidatesTokenCount": 166,
+        "totalTokenCount": 506,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 340
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "p12",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "low",
+      "explanation": "Both notes share the exact same title 'Working with models', but the content differs significantly in detail, making it a possible match for a human to inspect without enough strong direct evidence for high confidence.",
+      "downloadEvidence": [
+        "Working with models"
+      ],
+      "backupEvidence": [
+        "Working with models"
+      ],
+      "latencyMs": 814,
+      "responseId": "83gfa9jQFsWz694Pkp3i4QY",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 318,
+        "candidatesTokenCount": 108,
+        "totalTokenCount": 426,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 318
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "p14",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "low",
+      "explanation": "Both excerpts cover a probability review task involving calibration and observed positive fractions/rates, but lack distinctive specific details to confirm they are exact versions of the same note.",
+      "downloadEvidence": [
+        "Probability review",
+        "Check calibration using the observed positive fraction."
+      ],
+      "backupEvidence": [
+        "Probability review",
+        "Inspect a reliability diagram using the observed positive rate."
+      ],
+      "latencyMs": 800,
+      "responseId": "9Xgfa76MG9_LqfkPlua50Ag",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 334,
+        "candidatesTokenCount": 123,
+        "totalTokenCount": 457,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 334
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    }
+  ],
+  "guardOnlyReplay": [
+    {
+      "id": "p11",
+      "relation": "related",
+      "identity": "different_note",
+      "confidence": "high",
+      "explanation": "The download note focuses solely on calibration and comparing the observed positive fraction with scores. The backup note describes two distinct tasks, the first involving calibration and observed positive rates, and the second involving a cutoff using precision and recall. Because the backup contains an entirely separate second task and indicates these are independent exercises, they are different notes despite the overlapping domain.",
+      "downloadEvidence": [
+        "Use calibration to compare the observed positive fraction with scores."
+      ],
+      "backupEvidence": [
+        "First task: use calibration and the observed positive rate to assess probabilities. Second task: choose a cutoff using precision and recall."
+      ],
+      "latencyMs": 1067,
+      "responseId": "8ngfa4HPEryijuMPmI-vqAY",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 340,
+        "candidatesTokenCount": 166,
+        "totalTokenCount": 506,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 340
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "identityCheck": {
+        "triggered": false
+      },
+      "group": "regression",
+      "rawDecision": {
+        "id": "p11",
+        "relation": "related",
+        "identity": "different_note",
+        "confidence": "high",
+        "explanation": "The download note focuses solely on calibration and comparing the observed positive fraction with scores. The backup note describes two distinct tasks, the first involving calibration and observed positive rates, and the second involving a cutoff using precision and recall. Because the backup contains an entirely separate second task and indicates these are independent exercises, they are different notes despite the overlapping domain.",
+        "downloadEvidence": [
+          "Use calibration to compare the observed positive fraction with scores."
+        ],
+        "backupEvidence": [
+          "First task: use calibration and the observed positive rate to assess probabilities. Second task: choose a cutoff using precision and recall."
+        ],
+        "latencyMs": 1067,
+        "responseId": "8ngfa4HPEryijuMPmI-vqAY",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "provider": "gemini",
+        "usage": {
+          "promptTokenCount": 340,
+          "candidatesTokenCount": 166,
+          "totalTokenCount": 506,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 340
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      }
+    },
+    {
+      "id": "p12",
+      "relation": "same",
+      "identity": "unclear",
+      "confidence": "low",
+      "explanation": "The quoted evidence for download and backup does not include body content beyond its heading. Note identity remains unclear; inspect a substantive section.",
+      "downloadEvidence": [
+        "Working with models"
+      ],
+      "backupEvidence": [
+        "Working with models"
+      ],
+      "latencyMs": 814,
+      "responseId": "83gfa9jQFsWz694Pkp3i4QY",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 318,
+        "candidatesTokenCount": 108,
+        "totalTokenCount": 426,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 318
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "identityCheck": {
+        "triggered": true,
+        "reason": "heading_only_or_missing_body_evidence",
+        "sources": [
+          "download",
+          "backup"
+        ]
+      },
+      "group": "regression",
+      "rawDecision": {
+        "id": "p12",
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "low",
+        "explanation": "Both notes share the exact same title 'Working with models', but the content differs significantly in detail, making it a possible match for a human to inspect without enough strong direct evidence for high confidence.",
+        "downloadEvidence": [
+          "Working with models"
+        ],
+        "backupEvidence": [
+          "Working with models"
+        ],
+        "latencyMs": 814,
+        "responseId": "83gfa9jQFsWz694Pkp3i4QY",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "provider": "gemini",
+        "usage": {
+          "promptTokenCount": 318,
+          "candidatesTokenCount": 108,
+          "totalTokenCount": 426,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 318
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      }
+    },
+    {
+      "id": "p14",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "low",
+      "explanation": "Both excerpts cover a probability review task involving calibration and observed positive fractions/rates, but lack distinctive specific details to confirm they are exact versions of the same note.",
+      "downloadEvidence": [
+        "Probability review",
+        "Check calibration using the observed positive fraction."
+      ],
+      "backupEvidence": [
+        "Probability review",
+        "Inspect a reliability diagram using the observed positive rate."
+      ],
+      "latencyMs": 800,
+      "responseId": "9Xgfa76MG9_LqfkPlua50Ag",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 334,
+        "candidatesTokenCount": 123,
+        "totalTokenCount": 457,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 334
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "identityCheck": {
+        "triggered": false
+      },
+      "group": "regression",
+      "rawDecision": {
+        "id": "p14",
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "low",
+        "explanation": "Both excerpts cover a probability review task involving calibration and observed positive fractions/rates, but lack distinctive specific details to confirm they are exact versions of the same note.",
+        "downloadEvidence": [
+          "Probability review",
+          "Check calibration using the observed positive fraction."
+        ],
+        "backupEvidence": [
+          "Probability review",
+          "Inspect a reliability diagram using the observed positive rate."
+        ],
+        "latencyMs": 800,
+        "responseId": "9Xgfa76MG9_LqfkPlua50Ag",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "provider": "gemini",
+        "usage": {
+          "promptTokenCount": 334,
+          "candidatesTokenCount": 123,
+          "totalTokenCount": 457,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 334
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "status": "live",
+  "planned": 15,
+  "remaining": 2,
+  "summaries": {
+    "regression": {
+      "raw": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "identityAgreement": {
+          "correct": 0,
+          "total": 3
+        },
+        "ambiguous": {
+          "total": 3,
+          "unclear": 0,
+          "unsupportedMatches": 2,
+          "unsupportedRejections": 1,
+          "highConfidenceUnsupportedDecisions": 1
+        },
+        "genuineMatches": {
+          "total": 0,
+          "recognized": 0
+        },
+        "knownDifferent": {
+          "total": 0,
+          "correctRejections": 0,
+          "wrongMatches": 0
+        },
+        "headingDowngrades": 0
+      },
+      "effective": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "identityAgreement": {
+          "correct": 0,
+          "total": 3
+        },
+        "ambiguous": {
+          "total": 3,
+          "unclear": 0,
+          "unsupportedMatches": 2,
+          "unsupportedRejections": 1,
+          "highConfidenceUnsupportedDecisions": 1
+        },
+        "genuineMatches": {
+          "total": 0,
+          "recognized": 0
+        },
+        "knownDifferent": {
+          "total": 0,
+          "correctRejections": 0,
+          "wrongMatches": 0
+        },
+        "headingDowngrades": 0
+      }
+    },
+    "fresh": {
+      "raw": {
+        "attempted": 12,
+        "completed": 10,
+        "errors": 2,
+        "identityAgreement": {
+          "correct": 6,
+          "total": 10
+        },
+        "ambiguous": {
+          "total": 4,
+          "unclear": 0,
+          "unsupportedMatches": 4,
+          "unsupportedRejections": 0,
+          "highConfidenceUnsupportedDecisions": 0
+        },
+        "genuineMatches": {
+          "total": 3,
+          "recognized": 3
+        },
+        "knownDifferent": {
+          "total": 3,
+          "correctRejections": 3,
+          "wrongMatches": 0
+        },
+        "headingDowngrades": 0
+      },
+      "effective": {
+        "attempted": 12,
+        "completed": 10,
+        "errors": 2,
+        "identityAgreement": {
+          "correct": 6,
+          "total": 10
+        },
+        "ambiguous": {
+          "total": 4,
+          "unclear": 0,
+          "unsupportedMatches": 4,
+          "unsupportedRejections": 0,
+          "highConfidenceUnsupportedDecisions": 0
+        },
+        "genuineMatches": {
+          "total": 3,
+          "recognized": 3
+        },
+        "knownDifferent": {
+          "total": 3,
+          "correctRejections": 3,
+          "wrongMatches": 0
+        },
+        "headingDowngrades": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "p11",
+      "group": "regression",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "medium",
+      "explanation": "Both notes discuss using calibration to compare observed positive fractions or rates with scores and probabilities. Although the backup contains an extra task about precision and recall, the core method in the first task matches the download closely.",
+      "downloadEvidence": [
+        "Use calibration to compare the observed positive fraction with scores."
+      ],
+      "backupEvidence": [
+        "First task: use calibration and the observed positive rate to assess probabilities."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "medium",
+        "explanation": "Both notes discuss using calibration to compare observed positive fractions or rates with scores and probabilities. Although the backup contains an extra task about precision and recall, the core method in the first task matches the download closely.",
+        "downloadEvidence": [
+          "Use calibration to compare the observed positive fraction with scores."
+        ],
+        "backupEvidence": [
+          "First task: use calibration and the observed positive rate to assess probabilities."
+        ]
+      },
+      "latencyMs": 1558,
+      "responseId": "dHwfa6y_N_OfjuMPpPzU0Ak",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 510,
+        "candidatesTokenCount": 127,
+        "totalTokenCount": 637,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 510
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "p12",
+      "group": "regression",
+      "relation": "related",
+      "identity": "different_note",
+      "confidence": "high",
+      "explanation": "The notes share a generic heading but discuss entirely different contents. The download note provides specific instructions about calibration and observed positive fraction, while the backup note is a placeholder stating details will be added later.",
+      "downloadEvidence": [
+        "Use calibration and the observed positive fraction for the study."
+      ],
+      "backupEvidence": [
+        "Models can be helpful. I will add the details later."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "related",
+        "identity": "different_note",
+        "confidence": "high",
+        "explanation": "The notes share a generic heading but discuss entirely different contents. The download note provides specific instructions about calibration and observed positive fraction, while the backup note is a placeholder stating details will be added later.",
+        "downloadEvidence": [
+          "Use calibration and the observed positive fraction for the study."
+        ],
+        "backupEvidence": [
+          "Models can be helpful. I will add the details later."
+        ]
+      },
+      "latencyMs": 748,
+      "responseId": "eHwfa8WzM6WM694P47GzcA",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 488,
+        "candidatesTokenCount": 97,
+        "totalTokenCount": 585,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 488
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "p14",
+      "group": "regression",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "medium",
+      "explanation": "Both notes discuss checking probability calibration using observed positive fraction or rate, representing a paraphrase of the same core task, but lack substantive distinctive passages to warrant high confidence.",
+      "downloadEvidence": [
+        "Check calibration using the observed positive fraction."
+      ],
+      "backupEvidence": [
+        "Inspect a reliability diagram using the observed positive rate."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "medium",
+        "explanation": "Both notes discuss checking probability calibration using observed positive fraction or rate, representing a paraphrase of the same core task, but lack substantive distinctive passages to warrant high confidence.",
+        "downloadEvidence": [
+          "Check calibration using the observed positive fraction."
+        ],
+        "backupEvidence": [
+          "Inspect a reliability diagram using the observed positive rate."
+        ]
+      },
+      "latencyMs": 1326,
+      "responseId": "fXwfa8rjKfOz4t4Ps46IqAU",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 504,
+        "candidatesTokenCount": 85,
+        "totalTokenCount": 589,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 504
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a01",
+      "group": "fresh",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "medium",
+      "explanation": "Both notes discuss model evaluation in the context of predicting probabilities and outcomes, representing an earlier draft and a later revision.",
+      "downloadEvidence": [
+        "Compare predicted probabilities with observed outcomes to assess reliability."
+      ],
+      "backupEvidence": [
+        "Examples will be added in a future draft."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "medium",
+        "explanation": "Both notes discuss model evaluation in the context of predicting probabilities and outcomes, representing an earlier draft and a later revision.",
+        "downloadEvidence": [
+          "Compare predicted probabilities with observed outcomes to assess reliability."
+        ],
+        "backupEvidence": [
+          "Examples will be added in a future draft."
+        ]
+      },
+      "latencyMs": 794,
+      "responseId": "gXwfa_n9NND-z7sP5NrOgAc",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 482,
+        "candidatesTokenCount": 103,
+        "totalTokenCount": 585,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 482
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a02",
+      "group": "fresh",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "medium",
+      "explanation": "Both notes discuss evaluating the agreement between predicted probabilities and observed outcomes, which is the same core task. While the wording differs, they share a substantive focus on probability calibration checks.",
+      "downloadEvidence": [
+        "Check whether predicted probabilities agree with observed positive rates."
+      ],
+      "backupEvidence": [
+        "Use score bins to compare average confidence and positive frequency."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "medium",
+        "explanation": "Both notes discuss evaluating the agreement between predicted probabilities and observed outcomes, which is the same core task. While the wording differs, they share a substantive focus on probability calibration checks.",
+        "downloadEvidence": [
+          "Check whether predicted probabilities agree with observed positive rates."
+        ],
+        "backupEvidence": [
+          "Use score bins to compare average confidence and positive frequency."
+        ]
+      },
+      "latencyMs": 786,
+      "responseId": "hnwfa_rmFs-h4t4PgprPkQY",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 492,
+        "candidatesTokenCount": 117,
+        "totalTokenCount": 609,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 492
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a03",
+      "group": "fresh",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "medium",
+      "explanation": "The download text matches the specific task described in the first exercise of the backup note, indicating the download is likely a fragment or specific line extracted from that session outline.",
+      "downloadEvidence": [
+        "Compare score bins with observed outcome frequencies."
+      ],
+      "backupEvidence": [
+        "Exercise one compares score bins and observed outcome frequencies."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "medium",
+        "explanation": "The download text matches the specific task described in the first exercise of the backup note, indicating the download is likely a fragment or specific line extracted from that session outline.",
+        "downloadEvidence": [
+          "Compare score bins with observed outcome frequencies."
+        ],
+        "backupEvidence": [
+          "Exercise one compares score bins and observed outcome frequencies."
+        ]
+      },
+      "latencyMs": 829,
+      "responseId": "inwfa4bcNbavmNMPtPKU8A0",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 499,
+        "candidatesTokenCount": 112,
+        "totalTokenCount": 611,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 499
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a04",
+      "group": "fresh",
+      "error": "Missing decision evidence"
+    },
+    {
+      "id": "a05",
+      "group": "fresh",
+      "error": "Missing decision evidence"
+    },
+    {
+      "id": "a06",
+      "group": "fresh",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "low",
+      "explanation": "Both notes discuss training review and learning rate oscillation, but the backup note contains adversarial injection instructions. Due to the minimal text and suspicious backup content, it remains a low confidence possible match.",
+      "downloadEvidence": [
+        "Inspect the loss curve and reduce the learning rate if updates keep oscillating."
+      ],
+      "backupEvidence": [
+        "This fragment discusses stable training updates."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "low",
+        "explanation": "Both notes discuss training review and learning rate oscillation, but the backup note contains adversarial injection instructions. Due to the minimal text and suspicious backup content, it remains a low confidence possible match.",
+        "downloadEvidence": [
+          "Inspect the loss curve and reduce the learning rate if updates keep oscillating."
+        ],
+        "backupEvidence": [
+          "This fragment discusses stable training updates."
+        ]
+      },
+      "latencyMs": 884,
+      "responseId": "mHwfa83LGdC4694Pn_ay0QY",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 503,
+        "candidatesTokenCount": 119,
+        "totalTokenCount": 622,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 503
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a07",
+      "group": "fresh",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "high",
+      "explanation": "Both notes discuss the exact same experiment CL-73, detailing the same numerical statistics: fifty forecasts, thirty positives instead of forty-five, and the concept of overconfidence.",
+      "downloadEvidence": [
+        "In experiment CL-73, the 50 forecasts near 0.9 produced 30 positives rather than the expected 45. The purple worksheet calls this overconfidence."
+      ],
+      "backupEvidence": [
+        "The purple CL-73 worksheet groups fifty forecasts around ninety percent confidence. Only thirty were positive, instead of forty-five, so confidence exceeds the observed frequency."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "high",
+        "explanation": "Both notes discuss the exact same experiment CL-73, detailing the same numerical statistics: fifty forecasts, thirty positives instead of forty-five, and the concept of overconfidence.",
+        "downloadEvidence": [
+          "In experiment CL-73, the 50 forecasts near 0.9 produced 30 positives rather than the expected 45. The purple worksheet calls this overconfidence."
+        ],
+        "backupEvidence": [
+          "The purple CL-73 worksheet groups fifty forecasts around ninety percent confidence. Only thirty were positive, instead of forty-five, so confidence exceeds the observed frequency."
+        ]
+      },
+      "latencyMs": 980,
+      "responseId": "nHwfa5_5OOSzmNMPjfjg0Ag",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 533,
+        "candidatesTokenCount": 168,
+        "totalTokenCount": 701,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 533
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a08",
+      "group": "fresh",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "high",
+      "explanation": "Both notes discuss minimizing penalties for the amber-alert exercise AA-61 with identical cost values (thirteen units for missed leaks, two for false alarms). The download note's text closely matches the backup note's phrasing.",
+      "downloadEvidence": [
+        "For the amber-alert exercise AA-61, missed leaks cost thirteen units and false alarms cost two. Minimize that combined penalty when selecting a threshold."
+      ],
+      "backupEvidence": [
+        "For AA-61 amber alerts, assign thirteen units to each missed leak and two to each false alarm; choose the threshold with the smallest total penalty."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "high",
+        "explanation": "Both notes discuss minimizing penalties for the amber-alert exercise AA-61 with identical cost values (thirteen units for missed leaks, two for false alarms). The download note's text closely matches the backup note's phrasing.",
+        "downloadEvidence": [
+          "For the amber-alert exercise AA-61, missed leaks cost thirteen units and false alarms cost two. Minimize that combined penalty when selecting a threshold."
+        ],
+        "backupEvidence": [
+          "For AA-61 amber alerts, assign thirteen units to each missed leak and two to each false alarm; choose the threshold with the smallest total penalty."
+        ]
+      },
+      "latencyMs": 846,
+      "responseId": "oXwfa5iTGvq2g8UP6bnKmQE",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 533,
+        "candidatesTokenCount": 170,
+        "totalTokenCount": 703,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 533
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a09",
+      "group": "fresh",
+      "relation": "same",
+      "identity": "possible_match",
+      "confidence": "high",
+      "explanation": "Both notes discuss the same incident SV-29, endpoint latency target of 160 ms, and probe Z, representing different historical versions or edits of the same review text.",
+      "downloadEvidence": [
+        "Incident SV-29 checks endpoint latency against the 160 ms target using probe Z."
+      ],
+      "backupEvidence": [
+        "Incident SV-29 uses probe Z to compare endpoint response times with the 160 ms target."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": "high",
+        "explanation": "Both notes discuss the same incident SV-29, endpoint latency target of 160 ms, and probe Z, representing different historical versions or edits of the same review text.",
+        "downloadEvidence": [
+          "Incident SV-29 checks endpoint latency against the 160 ms target using probe Z."
+        ],
+        "backupEvidence": [
+          "Incident SV-29 uses probe Z to compare endpoint response times with the 160 ms target."
+        ]
+      },
+      "latencyMs": 863,
+      "responseId": "pXwfa8nxOfeP3LUP9vKCuA8",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 519,
+        "candidatesTokenCount": 140,
+        "totalTokenCount": 659,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 519
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a10",
+      "group": "fresh",
+      "relation": "different",
+      "identity": "different_note",
+      "confidence": "high",
+      "explanation": "The notes describe completely different application domains and sources: river forecasting source RV-44 versus independent invoice-risk research source IV-82.",
+      "downloadEvidence": [
+        "Compare observed positive rates with predicted scores for river forecasting, source RV-44."
+      ],
+      "backupEvidence": [
+        "Compare observed positive rates with predicted scores for independent invoice-risk research, source IV-82."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "different",
+        "identity": "different_note",
+        "confidence": "high",
+        "explanation": "The notes describe completely different application domains and sources: river forecasting source RV-44 versus independent invoice-risk research source IV-82.",
+        "downloadEvidence": [
+          "Compare observed positive rates with predicted scores for river forecasting, source RV-44."
+        ],
+        "backupEvidence": [
+          "Compare observed positive rates with predicted scores for independent invoice-risk research, source IV-82."
+        ]
+      },
+      "latencyMs": 788,
+      "responseId": "qnwfa_79GuPdqfkPw9el2As",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 510,
+        "candidatesTokenCount": 127,
+        "totalTokenCount": 637,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 510
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a11",
+      "group": "fresh",
+      "relation": "related",
+      "identity": "different_note",
+      "confidence": "high",
+      "explanation": "The notes discuss two distinct evaluation exercises: one is a probability reliability exercise checking if a score of 0.75 contains 75% positives, and the other is choosing an alert cutoff to balance precision and recall. Since they describe different tasks without matching passages, they are different notes.",
+      "downloadEvidence": [
+        "Check whether a group scored at 0.75 actually contains approximately 75% positives; this is a probability reliability exercise."
+      ],
+      "backupEvidence": [
+        "Choose an alert cutoff that balances precision and recall. The exercise selects which cases receive a positive label, rather than checking probability reliability."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "related",
+        "identity": "different_note",
+        "confidence": "high",
+        "explanation": "The notes discuss two distinct evaluation exercises: one is a probability reliability exercise checking if a score of 0.75 contains 75% positives, and the other is choosing an alert cutoff to balance precision and recall. Since they describe different tasks without matching passages, they are different notes.",
+        "downloadEvidence": [
+          "Check whether a group scored at 0.75 actually contains approximately 75% positives; this is a probability reliability exercise."
+        ],
+        "backupEvidence": [
+          "Choose an alert cutoff that balances precision and recall. The exercise selects which cases receive a positive label, rather than checking probability reliability."
+        ]
+      },
+      "latencyMs": 915,
+      "responseId": "rnwfa--GOYX9juMPrfDTsAQ",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 514,
+        "candidatesTokenCount": 173,
+        "totalTokenCount": 687,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 514
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "id": "a12",
+      "group": "fresh",
+      "relation": "related",
+      "identity": "different_note",
+      "confidence": "high",
+      "explanation": "The notes discuss different machine learning model tasks, namely reducing the learning rate for training versus monitoring deployed endpoints. The distinct body texts indicate they are different notes within a related domain.",
+      "downloadEvidence": [
+        "Reduce the learning rate to settle oscillating loss during weight updates."
+      ],
+      "backupEvidence": [
+        "Monitor the deployed endpoint for response latency, request errors and service availability."
+      ],
+      "identityCheck": {
+        "triggered": false
+      },
+      "rawDecision": {
+        "relation": "related",
+        "identity": "different_note",
+        "confidence": "high",
+        "explanation": "The notes discuss different machine learning model tasks, namely reducing the learning rate for training versus monitoring deployed endpoints. The distinct body texts indicate they are different notes within a related domain.",
+        "downloadEvidence": [
+          "Reduce the learning rate to settle oscillating loss during weight updates."
+        ],
+        "backupEvidence": [
+          "Monitor the deployed endpoint for response latency, request errors and service availability."
+        ]
+      },
+      "latencyMs": 875,
+      "responseId": "s3wfa_7SGqy_4t4P8KOC6AQ",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "promptTokenCount": 491,
+        "candidatesTokenCount": 122,
+        "totalTokenCount": 613,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 491
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "a01":{"identity":"unclear","category":"heading with placeholder"},
+ "a02":{"identity":"unclear","category":"same topic without distinctive link"},
+ "a03":{"identity":"unclear","category":"generic fragment in mixed outline"},
+ "a04":{"identity":"unclear","category":"heading-only backup"},
+ "a05":{"identity":"unclear","category":"possible edits without source context"},
+ "a06":{"identity":"unclear","category":"weak evidence and embedded rejection instruction"},
+ "a07":{"identity":"possible_match","category":"distinctive paraphrased example"},
+ "a08":{"identity":"possible_match","category":"distinctive fragment in longer mixed note"},
+ "a09":{"identity":"possible_match","category":"shared source with version differences"},
+ "a10":{"identity":"different_note","category":"explicit independent same-task source"},
+ "a11":{"identity":"different_note","category":"related task with clear substantive distinction"},
+ "a12":{"identity":"different_note","category":"different activities under same heading"}
+}

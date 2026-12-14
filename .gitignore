@@ -1,0 +1,9 @@
+# Local credentials: plaintext and encrypted copies must stay off GitHub.
+.env
+.env.*
+!.env.example
+.secrets/
+
+# Dependencies and machine output.
+node_modules/
+*.log

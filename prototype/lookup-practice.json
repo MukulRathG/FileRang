@@ -1,0 +1,18 @@
+[
+  {
+    "id": "threshold", "file": "Classifier review.txt", "module": "Module 3 · Evaluating predictions", "folder": "Mod_3_26Nov2026",
+    "download": "Working with models\nGroup held-out predictions with scores near 0.8. About 80% should be positive. If only 60% are positive, the scores overstate the observed frequency.\n\nChecking score reliability\nBin predictions by score and compare the average score with the observed positive fraction in each bin. This checks probability reliability, rather than which cases cross a decision threshold.",
+    "backup": "Working with models\nUse held-out prediction scores to choose a threshold. Lowering it catches more positive cases but may raise false alerts. Compare precision and recall at several thresholds.\n\nChecking threshold performance\nTry cutoffs of 0.6 and 0.8. Count missed positives and false alerts at each cutoff, then choose according to their costs."
+  },
+  {
+    "id": "reliability", "file": "Prediction quality notes.txt", "module": "Module 3 · Evaluating predictions", "folder": "Mod_3_26Nov2026",
+    "download": "Working with models\nGroup held-out predictions with scores near 0.8. About 80% should be positive. If only 60% are positive, the scores overstate the observed frequency.\n\nChecking score reliability\nBin predictions by score and compare the average score with the observed positive fraction in each bin. This checks probability reliability, rather than which cases cross a decision threshold.",
+    "backup": "Working with models\nAmong held-out predictions scored around 0.8, roughly eight out of ten should be positive. A positive rate of six out of ten suggests overconfident scores.\n\nChecking score reliability\nBin predictions by score and compare the average score with the observed positive fraction in each bin. This checks probability reliability, rather than which cases cross a decision threshold.",
+    "zip": "Working with models\nCheck held-out examples whose predicted probability is about 0.8. If positives account for only 60% instead of about 80%, those probabilities are overconfident.\n\nChecking score reliability\nBin predictions by score and compare the average score with the observed positive fraction in each bin. This checks probability reliability, rather than which cases cross a decision threshold."
+  },
+  {
+    "id": "ranking", "file": "Model score notes.txt", "module": "Module 3 · Evaluating predictions", "folder": "Mod_3_26Nov2026",
+    "download": "Working with models\nGroup held-out predictions with scores near 0.8. About 80% should be positive. If only 60% are positive, the scores overstate the observed frequency.\n\nChecking score reliability\nBin predictions by score and compare the average score with the observed positive fraction in each bin. This checks probability reliability, rather than which cases cross a decision threshold.",
+    "backup": "Working with models\nCompare held-out positive and negative examples. Check whether positive examples receive higher prediction scores. Summarize ranking quality with ROC AUC across score thresholds.\n\nChecking score ordering\nA positive case scored 0.8 should rank above a negative case scored 0.6. Count how often positives outrank negatives to assess discrimination."
+  }
+]

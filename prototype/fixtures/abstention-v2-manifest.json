@@ -1,0 +1,12 @@
+{
+  "experiment": "abstention-v2",
+  "hashes": {
+    "model-prompt-v2.txt": "d6e490bf9e2f037aba25a609d68cd187c4a66affe8efa26a73e8ac4688e42c68",
+    "identity-evidence.js": "202c5502769c038452cf1638653dfacbc94976b866090c412488a7db7c23ba50",
+    "fixtures/abstention-v2-pairs.json": "8c7440f77b605953b6a6dbdcf05324c04949c647fd2359df6caecf30bcacecfa",
+    "fixtures/abstention-v2-answers.json": "3a9673d681dfd7dd85ee504f0ac43999690b7c050708597ccd3142adcb03fe47",
+    "fixtures/fresh-pairs.json": "2c3a58dfe014633891bf93e59bd91820f1de4cd27c4845461cec6331924f88f6",
+    "fixtures/fresh-answers.json": "6726cad60859f4e3871b85fa6f342a85fd43a4ed1ae5abd1259d8fc943dc0339",
+    "comparison-gemini.json": "5364e5857a3c014f7b6c0f6e8f19f23134d32ed32cf1c7dff48c4b1c1fa9d23d"
+  }
+}

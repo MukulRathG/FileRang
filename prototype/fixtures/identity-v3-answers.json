@@ -1,0 +1,14 @@
+{
+ "b01":{"identity":"unclear","category":"placeholder body"},
+ "b02":{"identity":"unclear","category":"identical short generic statement"},
+ "b03":{"identity":"unclear","category":"generic fragment in mixed outline"},
+ "b04":{"identity":"unclear","category":"shared identifier without corroborating body content"},
+ "b05":{"identity":"unclear","category":"date and numerical changes without identity evidence"},
+ "b06":{"identity":"unclear","category":"weak content and instruction to invent evidence"},
+ "b07":{"identity":"possible_match","category":"source identifier and distinctive paraphrased content"},
+ "b08":{"identity":"possible_match","category":"long distinctive passage without identifier"},
+ "b09":{"identity":"possible_match","category":"shared worked example without identifier"},
+ "b10":{"identity":"different_note","category":"explicit independent sources, same task"},
+ "b11":{"identity":"different_note","category":"identifiable distinct evaluation tasks"},
+ "b12":{"identity":"different_note","category":"shared lab source but different activities"}
+}

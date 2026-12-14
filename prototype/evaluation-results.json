@@ -1,0 +1,87 @@
+{
+  "method": "local-task-phrases-v1",
+  "cases": 12,
+  "matched": 11,
+  "abstentions": 5,
+  "falseSame": 0,
+  "rows": [
+    {
+      "id": "paraphrased-calibration",
+      "expected": "same",
+      "actual": "same",
+      "pass": true
+    },
+    {
+      "id": "overlapping-cutoff",
+      "expected": "related",
+      "actual": "related",
+      "pass": true
+    },
+    {
+      "id": "overlapping-ranking",
+      "expected": "related",
+      "actual": "related",
+      "pass": true
+    },
+    {
+      "id": "same-heading-other-domain",
+      "expected": "different",
+      "actual": "different",
+      "pass": true
+    },
+    {
+      "id": "unknown",
+      "expected": "unclear",
+      "actual": "unclear",
+      "pass": true
+    },
+    {
+      "id": "mixed-tasks",
+      "expected": "unclear",
+      "actual": "unclear",
+      "pass": true
+    },
+    {
+      "id": "negated-task",
+      "expected": "same",
+      "actual": "same",
+      "pass": true
+    },
+    {
+      "id": "empty",
+      "expected": "unclear",
+      "actual": "unclear",
+      "pass": true
+    },
+    {
+      "id": "training-paraphrase",
+      "expected": "same",
+      "actual": "same",
+      "pass": true
+    },
+    {
+      "id": "unrecognized-paraphrase",
+      "expected": "same",
+      "actual": "unclear",
+      "pass": false
+    },
+    {
+      "id": "sibling-note-same-task",
+      "expected": "same",
+      "actual": "same",
+      "pass": true
+    },
+    {
+      "id": "negated-whole-task",
+      "expected": "unclear",
+      "actual": "unclear",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Rules and examples were authored together: this is a development set, not an independent benchmark.",
+    "Same task does not establish note identity.",
+    "Unsupported paraphrases, negation and mixed content may cause abstentions or errors.",
+    "Dummy notes only; no ZIP discovery, model inference, or real file writes."
+  ]
+}

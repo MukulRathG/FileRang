@@ -1,0 +1,9 @@
+{
+  "dataset": "fresh-pairs-v1",
+  "hashes": {
+    "topic-analysis.js": "b2c152d5253a85f658c6219cc344bca4ecb285a355523ebe0edf5bb01dff8b63",
+    "model-prompt.txt": "e00fc14fe2112f8a3392b109f3ce4098f7b53b3ef966c54138ec029c297ee89d",
+    "fixtures/fresh-pairs.json": "2c3a58dfe014633891bf93e59bd91820f1de4cd27c4845461cec6331924f88f6",
+    "fixtures/fresh-answers.json": "6726cad60859f4e3871b85fa6f342a85fd43a4ed1ae5abd1259d8fc943dc0339"
+  }
+}

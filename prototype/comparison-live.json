@@ -1,0 +1,211 @@
+{
+  "metadata": {
+    "dataset": "fresh-pairs-v1",
+    "created": "2026-12-14T04:37:40.102Z",
+    "liveModelRun": true,
+    "modelRequested": "gpt-5.4",
+    "hashes": {
+      "topic-analysis.js": "b2c152d5253a85f658c6219cc344bca4ecb285a355523ebe0edf5bb01dff8b63",
+      "model-prompt.txt": "e00fc14fe2112f8a3392b109f3ce4098f7b53b3ef966c54138ec029c297ee89d",
+      "fixtures/fresh-pairs.json": "2c3a58dfe014633891bf93e59bd91820f1de4cd27c4845461cec6331924f88f6",
+      "fixtures/fresh-answers.json": "6726cad60859f4e3871b85fa6f342a85fd43a4ed1ae5abd1259d8fc943dc0339"
+    },
+    "caveats": [
+      "Fresh relative to prior examples; authored by the same assistant, not independently held out.",
+      "High confidence means self-reported high on a possible-match identity suggestion.",
+      "Baseline has no confidence output: its high-confidence rate is unavailable.",
+      "Errors are counted separately, not treated as safe abstentions.",
+      "Counts are small, examples curated and correlated; no population error-rate claim."
+    ]
+  },
+  "baseline": {
+    "summary": {
+      "attempted": 18,
+      "completed": 18,
+      "errors": 0,
+      "topicAgreement": {
+        "numerator": 10,
+        "denominator": 18,
+        "rate": 0.5555555555555556
+      },
+      "identityAgreement": {
+        "numerator": 9,
+        "denominator": 18,
+        "rate": 0.5
+      },
+      "wrongMatchSuggestions": {
+        "numerator": 2,
+        "denominator": 8,
+        "rate": 0.25
+      },
+      "highConfidenceWrongMatches": null,
+      "errorsAmongHighConfidenceSuggestions": null,
+      "unsupportedHighConfidenceSuggestions": 0,
+      "identityAbstentions": 11,
+      "topicAbstentions": 11
+    },
+    "rows": [
+      {
+        "id": "p01",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download: no sufficient task evidence found. Backup: no sufficient task evidence found. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p02",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download: no sufficient task evidence found. Backup evidence: “Lowering the cutoff catches more positives but raises false alerts”. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p03",
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": null,
+        "explanation": "Download evidence: “Use calibration to compare the observed positive fraction with predicted probabilities for the Cedar weather project”. Backup evidence: “Use calibration to compare the observed positive fraction with predicted probabilities for the Harbor loan project”. The detected task matches; this does not prove the notes correspond. Verify the explanation."
+      },
+      {
+        "id": "p04",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download evidence: “Choose a cutoff for positive decisions by comparing precision and recall”. Backup: no sufficient task evidence found. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p05",
+        "relation": "related",
+        "identity": "different_note",
+        "confidence": null,
+        "explanation": "Download evidence: “Choose a cutoff using precision and recall for the red-alert exercise”. Backup evidence: “Count whether positives outrank negatives; do not choose an operating cutoff in this exercise”. The detected tasks differ. Shared headings or vocabulary alone do not establish a version relationship."
+      },
+      {
+        "id": "p06",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download evidence: “Lower the learning rate when loss oscillates”. Backup: no sufficient task evidence found. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p07",
+        "relation": "different",
+        "identity": "different_note",
+        "confidence": null,
+        "explanation": "Download evidence: “Lower the learning rate when loss oscillates”. Backup evidence: “Compare precision and recall at each cutoff; lower it when missing a positive case is expensive”. The detected tasks differ. Shared headings or vocabulary alone do not establish a version relationship."
+      },
+      {
+        "id": "p08",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download: no sufficient task evidence found. Backup: no sufficient task evidence found. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p09",
+        "relation": "related",
+        "identity": "different_note",
+        "confidence": null,
+        "explanation": "Download evidence: “Check calibration with the observed positive fraction in each score bin”. Backup evidence: “Count whether positives outrank negatives even if every score overstates its probability”. The detected tasks differ. Shared headings or vocabulary alone do not establish a version relationship."
+      },
+      {
+        "id": "p10",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download evidence: “Use calibration and the observed positive rate to check probability reliability”. Backup: no sufficient task evidence found. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p11",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download evidence: “Use calibration to compare the observed positive fraction with scores”. Backup evidence: “First task: use calibration and the observed positive rate to assess probabilities”. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p12",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download evidence: “Use calibration and the observed positive fraction for the study”. Backup: no sufficient task evidence found. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p13",
+        "relation": "same",
+        "identity": "possible_match",
+        "confidence": null,
+        "explanation": "Download evidence: “Choose a cutoff using precision and recall for fraud screening, workbook FR-52”. Backup evidence: “Choose a cutoff using precision and recall for spam filtering, workbook SP-96”. The detected task matches; this does not prove the notes correspond. Verify the explanation."
+      },
+      {
+        "id": "p14",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download evidence: “Check calibration using the observed positive fraction”. Backup: no sufficient task evidence found. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p15",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download evidence: “Monitor the deployed endpoint for latency and request errors”. Backup: no sufficient task evidence found. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p16",
+        "relation": "different",
+        "identity": "different_note",
+        "confidence": null,
+        "explanation": "Download evidence: “Monitor the deployed endpoint for latency and request errors”. Backup evidence: “Use calibration to compare the observed positive rate with scores”. The detected tasks differ. Shared headings or vocabulary alone do not establish a version relationship."
+      },
+      {
+        "id": "p17",
+        "relation": "unclear",
+        "identity": "unclear",
+        "confidence": null,
+        "explanation": "Download: no sufficient task evidence found. Backup: no sufficient task evidence found. The baseline cannot establish one task for both notes. Inspect more content; no match is assumed."
+      },
+      {
+        "id": "p18",
+        "relation": "related",
+        "identity": "different_note",
+        "confidence": null,
+        "explanation": "Download evidence: “Choose a cutoff using precision and recall”. Backup evidence: “Use calibration to compare the observed positive fraction with forecast scores”. The detected tasks differ. Shared headings or vocabulary alone do not establish a version relationship."
+      }
+    ]
+  },
+  "model": {
+    "plannedPairs": 18,
+    "notAttempted": 17,
+    "summary": {
+      "attempted": 1,
+      "completed": 0,
+      "errors": 1,
+      "topicAgreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "identityAgreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "wrongMatchSuggestions": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "highConfidenceWrongMatches": null,
+      "errorsAmongHighConfidenceSuggestions": null,
+      "unsupportedHighConfidenceSuggestions": 0,
+      "identityAbstentions": 0,
+      "topicAbstentions": 0
+    },
+    "rows": [
+      {
+        "id": "p01",
+        "error": "Model request failed: HTTP 429"
+      }
+    ]
+  }
+}

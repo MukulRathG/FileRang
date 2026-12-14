@@ -1,0 +1,6 @@
+{
+  "paraphrased-calibration":"same", "overlapping-cutoff":"related", "overlapping-ranking":"related",
+  "same-heading-other-domain":"different", "unknown":"unclear", "mixed-tasks":"unclear", "negated-task":"same",
+  "empty":"unclear", "training-paraphrase":"same", "unrecognized-paraphrase":"same",
+  "sibling-note-same-task":"same", "negated-whole-task":"unclear"
+}

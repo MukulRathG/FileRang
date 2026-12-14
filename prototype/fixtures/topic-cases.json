@@ -1,0 +1,14 @@
+[
+  {"id":"paraphrased-calibration","download":"Working with models\nCheck probability reliability by comparing predicted scores with the observed positive fraction. Overconfident scores predict more positives than occur.","backup":"Model notes\nA reliability diagram compares score bins with the observed positive rate. Use it to assess calibration."},
+  {"id":"overlapping-cutoff","download":"Check probability reliability using the observed positive fraction in each score bin.","backup":"Choose a cutoff for positive predictions. Compare precision and recall at several thresholds."},
+  {"id":"overlapping-ranking","download":"Use calibration and the observed positive rate to check prediction probabilities.","backup":"Assess ranking quality with ROC AUC. Count whether positives outrank negatives."},
+  {"id":"same-heading-other-domain","download":"Working with models\nCheck probability reliability using the observed positive fraction.","backup":"Working with models\nMonitor the deployed endpoint for latency and request errors."},
+  {"id":"unknown","download":"Check calibration using the observed positive rate.","backup":"Working with models\nSome models are useful. More notes to follow."},
+  {"id":"mixed-tasks","download":"Check calibration using the observed positive rate.","backup":"Use calibration to check the observed positive fraction. Choose a cutoff using precision and recall."},
+  {"id":"negated-task","download":"Check calibration using the observed positive fraction.","backup":"Check probability reliability using the observed positive rate, rather than choose a cutoff using precision and recall."},
+  {"id":"empty","download":"", "backup":""},
+  {"id":"training-paraphrase","download":"Lower the learning rate if loss oscillates.","backup":"Use a smaller learning rate when training loss jumps repeatedly."},
+  {"id":"unrecognized-paraphrase","download":"Check calibration using the observed positive rate.","backup":"For every hundred forecasts of eight-tenths confidence, expect eighty successes. Compare the prediction with what happened."},
+  {"id":"sibling-note-same-task","download":"Check calibration using the observed positive rate in weather forecasts.","backup":"Check calibration using the observed positive fraction in a separate medical project."},
+  {"id":"negated-whole-task","download":"Choose a cutoff using precision and recall.","backup":"This is not about choosing a cutoff using precision and recall."}
+]

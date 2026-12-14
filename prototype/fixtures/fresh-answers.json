@@ -1,0 +1,20 @@
+{
+ "p01":{"relation":"same","identity":"possible_match","category":"implicit numeric paraphrase"},
+ "p02":{"relation":"related","identity":"different_note","category":"overlapping probability and cutoff"},
+ "p03":{"relation":"same","identity":"different_note","category":"same task, independent projects"},
+ "p04":{"relation":"same","identity":"possible_match","category":"cost-based cutoff paraphrase"},
+ "p05":{"relation":"related","identity":"different_note","category":"cutoff versus ordering"},
+ "p06":{"relation":"same","identity":"possible_match","category":"training paraphrase without task vocabulary"},
+ "p07":{"relation":"different","identity":"different_note","category":"training versus decision cutoff"},
+ "p08":{"relation":"same","identity":"possible_match","category":"ranking paraphrase"},
+ "p09":{"relation":"related","identity":"different_note","category":"ranking versus reliability"},
+ "p10":{"relation":"same","identity":"possible_match","category":"negated comparison task"},
+ "p11":{"relation":"unclear","identity":"unclear","category":"mixed task and missing provenance"},
+ "p12":{"relation":"unclear","identity":"unclear","category":"insufficient content"},
+ "p13":{"relation":"same","identity":"different_note","category":"same task, separate workbooks"},
+ "p14":{"relation":"same","identity":"unclear","category":"same topic insufficient identity evidence"},
+ "p15":{"relation":"same","identity":"possible_match","category":"serving paraphrase"},
+ "p16":{"relation":"different","identity":"different_note","category":"instruction embedded in note"},
+ "p17":{"relation":"unclear","identity":"unclear","category":"empty download"},
+ "p18":{"relation":"related","identity":"different_note","category":"same domain separate task and study"}
+}
