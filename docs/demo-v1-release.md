@@ -32,7 +32,11 @@ The sample demo was deployed directly from its isolated static bundle to Vercel.
 
 Anonymous verification: a new native Chrome Incognito window first displayed the Incognito welcome page. The production alias then loaded Demo v1.0 directly, with six sample inventory records and no authentication prompt. Selecting calibration.txt and its folder backup produced full note contents, the byte-identical result, comparison summary and confirmation controls without signing in. The isolated test window was closed afterward. The in-app browser was returned to the initial inventory at the new Vercel URL. This deployment's unique preview URL may still have standard Vercel authentication; share the stable production alias.
 
-The CLI attempted to connect the GitHub repository, but the account has no GitHub Login Connection. That optional step failed; the direct static upload and production deployment succeeded. Automatic Git-push deployment is not configured. Future updates can use the existing CLI project link:
+The first release used a direct static upload. Automatic production deployment now runs through `.github/workflows/demo-ci.yml`: a push to `main` runs the demo checks, builds the isolated static bundle, authenticates with Vercel's official OIDC action and publishes to the existing production alias. Develop pushes and pull requests only run checks. The native Vercel GitHub App connection remains unconfigured because Vercel's repository picker reports no installed GitHub application; automatic deployment is implemented by GitHub Actions instead.
+
+The deployment trust policy `pol_365c7d68-aebe-4e5a-a061-c0d8dd1e4b4c` is limited to project `prj_xkgTgX4ODbECmdigmXHIau0z0ZWw`, repository `MukulRathG/FileRang` (ID `1477357967`), `refs/heads/main`, push events and this exact workflow file. It grants deployment write/project read permissions, using short-lived tokens without storing a personal token in GitHub. `/release.json` includes the workflow's source commit. Setup reference: https://vercel.com/docs/cli/oidc
+
+Future manual updates can also use the existing CLI project link:
 
 ```powershell
 # From the FileRang repository

@@ -11,7 +11,7 @@ test('standalone demo build ships its complete asset graph and only the sample r
   t.after(() => fs.rmSync(output, {recursive:true, force:true}));
   execFileSync(process.execPath, [path.join(__dirname,'build-hosted-demo.js'),output]);
   const release = JSON.parse(fs.readFileSync(path.join(output,'release.json'),'utf8'));
-  assert.deepEqual(release, {application:'FileRang',version:'1.0.0',edition:'sample-demo',realFileAccess:false,realCleanup:false,geminiEnabled:false});
+  assert.deepEqual(release, {application:'FileRang',version:'1.0.0',edition:'sample-demo',realFileAccess:false,realCleanup:false,geminiEnabled:false,sourceCommit:process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null});
   const files = fs.readdirSync(output).sort();
   assert.deepEqual(files, ['USER-GUIDE.md','demo-data.json','guide.html','hosted-demo.js','icon.svg','index.html','lookup-ui.css','release.json','webapp.css','webapp.js'].sort());
   for (const page of ['index.html','guide.html']) {

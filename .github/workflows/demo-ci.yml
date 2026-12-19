@@ -22,3 +22,31 @@ jobs:
           node-version: '22'
       - run: npm run test:demo
       - run: npm run build
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: demo
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERCEL_PROJECT_ID: prj_xkgTgX4ODbECmdigmXHIau0z0ZWw
+      VERCEL_ORG_ID: team_EdRxwOWMOpoqozH1Rbsfrvgp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global vercel@69.5.1
+      - run: npm run prepare:vercel
+      - name: Authenticate deployment
+        uses: vercel/authenticate-cli-action@v1.0.0
+        with:
+          team: team_EdRxwOWMOpoqozH1Rbsfrvgp
+          audience: https://github.com/MukulRathG
+          policy: pol_365c7d68-aebe-4e5a-a061-c0d8dd1e4b4c
+      - name: Publish production demo
+        run: vercel deploy --cwd artifacts/vercel-demo --prod --yes --scope mukulsbr-7031 --meta githubCommitSha=${GITHUB_SHA}
+      - name: Record live URL
+        run: echo "Published https://filerang-demo.vercel.app/ from ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"

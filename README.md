@@ -20,9 +20,11 @@ Open `http://127.0.0.1:4335/`. The build generates static assets in `dist/`; sto
 
 ## Deployment
 
-The production project is `mukulsbr-7031/filerang-demo` on Vercel Hobby. Its intended production branch is **main**. The tracked `vercel.json` selects framework preset Other, runs `npm run test:demo && npm run build`, and publishes `dist/`. No environment variables are required.
+The production project is `mukulsbr-7031/filerang-demo` on Vercel Hobby. Its production branch is **main**. The tracked `vercel.json` selects framework preset Other, runs `npm run test:demo && npm run build`, and publishes `dist/`. The public demo needs no API keys.
 
-After the Vercel GitHub connection is enabled, pushes to `main` automatically build and update the live URL. Work on another branch and merge to `main` when ready to publish. Failed demo tests stop the production build. GitHub Actions also runs the demo tests and build for pushes to `main`/`develop` and pull requests.
+Pushes to `main` run the [Demo checks workflow](.github/workflows/demo-ci.yml), then publish to the live Vercel URL after the tests and build succeed. Pushes to `develop` and pull requests run checks without publishing. Work on another branch and merge to `main` when ready to go live.
+
+The deploy job authenticates using Vercel's official GitHub Action and short-lived OIDC credentials. Its trust policy allows only this repository's `main` push workflow to deploy this one project. The workflow contains non-secret team/project IDs and requires no saved Vercel token. The public `/release.json` records the deployed source commit so you can verify which push is live. See [Vercel's CI authentication guide](https://vercel.com/docs/cli/oidc).
 
 Vercel Hobby is for personal/non-commercial use and is subject to usage limits. It is an ongoing free tier, not a six-month uptime commitment. See [Vercel Hobby](https://vercel.com/docs/plans/hobby).
 

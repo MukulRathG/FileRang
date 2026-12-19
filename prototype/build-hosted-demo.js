@@ -35,7 +35,7 @@ let html = fs.readFileSync(path.join(__dirname,'webapp.html'),'utf8')
   .replace('FileRang · local webapp','FileRang · Demo v1.0')
   .replace('FileRang · Downloads review','FileRang · Demo v1.0')
   .replace('<a href="/demo">Try saved examples</a>','<a href="/guide.html">User guide</a><button id="reset-demo">Reset sample files</button>')
-  .replace('<main>','<main><section class="confirmation"><strong>Sample files · simulated cleanup</strong><p>Try the existing review UI using fictional Downloads and backup notes. Folder controls connect sample folders. No personal files are read or changed. Gemini is disabled.</p></section>')
+  .replace('<main>','<main><section class="confirmation"><strong>Sample files · simulated cleanup</strong><p>Compare sample Downloads with folder and ZIP backups. Cleanup is simulated; no personal files are accessed. Gemini is disabled.</p></section>')
   .replace('Choose the folders FileRang may read. Browse opens the Windows folder picker; or paste a full folder path from File Explorer and explicitly connect it. Nothing is sent to Gemini when choosing or scanning folders.','Sample folders are connected automatically. Browse and connect buttons load these sample folders. Try Delete Downloads to compare notes.')
   .replaceAll('Move download to Recycle Bin','Simulate moving download to Recycle Bin')
   .replace('Move this downloaded file to the Windows Recycle Bin now. Keep its backup copies.','Simulate removing this sample download from the demo. Keep its sample backups.')
@@ -50,7 +50,7 @@ const js = fs.readFileSync(path.join(__dirname,'webapp.js'),'utf8')
   .replace("if ('serviceWorker' in navigator)","if (false && 'serviceWorker' in navigator)");
 fs.writeFileSync(path.join(target,'webapp.js'),js);
 fs.copyFileSync(path.join(__dirname,'hosted-demo.js'),path.join(target,'hosted-demo.js'));
-fs.writeFileSync(path.join(target,'release.json'), JSON.stringify({application:'FileRang',version:'1.0.0',edition:'sample-demo',realFileAccess:false,realCleanup:false,geminiEnabled:false}));
+fs.writeFileSync(path.join(target,'release.json'), JSON.stringify({application:'FileRang',version:'1.0.0',edition:'sample-demo',realFileAccess:false,realCleanup:false,geminiEnabled:false,sourceCommit:process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null}));
 fs.copyFileSync(path.join(__dirname,'docs/USER-GUIDE.md'),path.join(target,'USER-GUIDE.md'));
 fs.writeFileSync(path.join(target,'guide.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FileRang user guide</title><link rel="stylesheet" href="/lookup-ui.css"><main class="guide-content"><a href="/">Return to FileRang</a><p><a href="/USER-GUIDE.md" download>Download the Markdown guide</a></p>${renderGuide(fs.readFileSync(path.join(__dirname,'docs/USER-GUIDE.md'),'utf8'))}</main></html>`);
 // Changed assets receive fresh browser cache keys on each deployment.
