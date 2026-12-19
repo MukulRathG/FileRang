@@ -3,9 +3,15 @@ const byId = id => document.getElementById(id);
 let connection, inventory = {files: [], roots: {}, warnings: []}, selectedDownload, comparison, confirmed = false;
 let revision = 0, busy = false, filePage = 0, changePage = 0, candidateCount = 15, installPrompt;
 const pageSize = 60;
+const downloadButtons = new Map();
 function node(tag, text, className) {const item = document.createElement(tag); item.textContent = text; if (className) item.className = className; return item;}
 function status(text) {byId('app-status').textContent = text;}
-function locationOf(file) {return file.entryName ? `${file.path}\nZIP entry: ${file.entryName}` : file.path;}
+// Make hidden filename controls visible without changing IDs, paths or note text.
+function locationText(value) {
+  return String(value).replace(/[\p{Cc}\p{Bidi_Control}\u2028\u2029]/gu,
+    character => `[U+${character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}]`);
+}
+function locationOf(file) {return file.entryName ? `${locationText(file.path)}\nZIP entry: ${locationText(file.entryName)}` : locationText(file.path);}
 function size(bytes) {return bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`;}
 function gate() {
   for (const id of ['pick-downloads','pick-backups','connect-downloads','connect-backups','disconnect','refresh']) byId(id).disabled = !connection || busy;
@@ -32,7 +38,7 @@ function switchView(cleanup) {
 }
 function displayInventory(data) {
   clearReview(); selectedDownload = null; inventory = data; filePage = 0;
-  for (const role of ['downloads','backups']) byId(`${role}-root`).textContent = data.roots[role]?.path || 'No folder selected';
+  for (const role of ['downloads','backups']) byId(`${role}-root`).textContent = data.roots[role] ? locationText(data.roots[role].path) : 'No folder selected';
   byId('scan-warnings').replaceChildren(...data.warnings.map(text => node('li', text)));
   byId('selected-download').textContent = 'Choose a download to begin.'; byId('download-location').textContent = byId('download-description').textContent = '';
   byId('candidate-list').replaceChildren(); byId('more-candidates').hidden = true;
@@ -40,12 +46,15 @@ function displayInventory(data) {
 }
 function renderFiles() {
   const query = byId('file-filter').value.toLowerCase();
-  const filtered = inventory.files.filter(file => `${file.relative} ${file.path} ${file.role}`.toLowerCase().includes(query));
+  const filtered = inventory.files.filter(file => {
+    const text = `${file.relative} ${file.path} ${file.role}`;
+    return `${text} ${locationText(text)}`.toLowerCase().includes(query);
+  });
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize)); filePage = Math.min(filePage, pages - 1);
   byId('inventory').replaceChildren();
   for (const file of filtered.slice(filePage * pageSize, (filePage + 1) * pageSize)) {
     const row = document.createElement('tr');
-    row.append(node('td', file.role === 'downloads' ? 'Downloads' : 'Backups'), node('td', file.name + (file.error ? ' · unavailable' : '')), node('td', locationOf(file), 'path'), node('td', size(file.bytes || 0)));
+    row.append(node('td', file.role === 'downloads' ? 'Downloads' : 'Backups'), node('td', locationText(file.name) + (file.error ? ' · unavailable' : '')), node('td', locationOf(file), 'path'), node('td', size(file.bytes || 0)));
     byId('inventory').append(row);
   }
   byId('inventory-count').textContent = `${filtered.length} visible files and archive entries · ${inventory.files.length} total`;
@@ -54,9 +63,10 @@ function renderFiles() {
 }
 function renderDownloads() {
   const files = inventory.files.filter(f => f.role === 'downloads' && /\.txt$/i.test(f.name) && !f.error);
+  downloadButtons.clear();
   byId('download-list').replaceChildren();
   for (const file of files) {
-    const button = node('button', `${file.name}\n${file.relative} · ${size(file.bytes)}`); button.onclick = () => chooseDownload(file); byId('download-list').append(button);
+    const button = node('button', `${locationText(file.name)}\n${locationText(file.relative)} · ${size(file.bytes)}`); button.onclick = () => chooseDownload(file); downloadButtons.set(file.id, button); byId('download-list').append(button);
   }
   if (!files.length) byId('download-list').textContent = 'Choose a Downloads folder with .txt notes in Locations. Other file types remain visible there and are kept.';
 }
@@ -69,7 +79,7 @@ function renderCandidates() {
   const files = inventory.files.filter(f => f.role === 'backups' && f.kind !== 'zip' && /\.txt$/i.test(f.name) && !f.error).sort((a, b) => candidateScore(b) - candidateScore(a) || a.relative.localeCompare(b.relative));
   byId('candidate-list').replaceChildren();
   for (const file of files.slice(0, candidateCount)) {
-    const button = node('button', `${file.name} · ${file.kind === 'zip-entry' ? 'ZIP entry' : 'Folder copy'}\n${locationOf(file)}`);
+    const button = node('button', `${locationText(file.name)} · ${file.kind === 'zip-entry' ? 'ZIP entry' : 'Folder copy'}\n${locationOf(file)}`);
     button.onclick = () => compareWith(file); byId('candidate-list').append(button);
   }
   if (!files.length) byId('candidate-list').textContent = 'No readable .txt backups found. Choose a backup folder or keep the download.';
@@ -78,7 +88,7 @@ function renderCandidates() {
 async function chooseDownload(file) {
   if (busy) return;
   clearReview(); selectedDownload = file; candidateCount = 15;
-  byId('selected-download').textContent = file.name; byId('download-location').textContent = file.path; byId('download-description').textContent = 'Reading local summary…';
+  byId('selected-download').textContent = locationText(file.name); byId('download-location').textContent = locationText(file.path); byId('download-description').textContent = 'Reading local summary…';
   renderCandidates(); const current = revision;
   try {
     const data = await request('workspace/read', {downloadId: file.id});
@@ -166,7 +176,11 @@ byId('recycle').onclick = async () => {
   catch (error) {clearReview(); status(`${error.message} Refresh files and compare again before a new deletion decision.`);}
   finally {busy = false; gate();}
 };
-byId('keep-real').onclick = () => {if (busy) return; clearReview(); status('Download kept. Choose another candidate or another file.');};
+byId('keep-real').onclick = () => {
+  if (busy) return;
+  clearReview(); status('Download kept. Choose another candidate or another file.');
+  (downloadButtons.get(selectedDownload?.id) || byId('cleanup-tab')).focus();
+};
 window.addEventListener('beforeinstallprompt', event => {event.preventDefault(); installPrompt = event; byId('install').hidden = false;});
 byId('install').onclick = async () => {if (installPrompt) {await installPrompt.prompt(); installPrompt = null; byId('install').hidden = true;}};
 (async () => {

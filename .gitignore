@@ -10,3 +10,5 @@ node_modules/
 
 # Local distributable bundles.
 /artifacts/
+/dist/
+/.vercel/

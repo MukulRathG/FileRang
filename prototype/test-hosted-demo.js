@@ -1,0 +1,33 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict'), vm = require('node:vm'), fs = require('node:fs'), crypto = require('node:crypto');
+test('hosted UI reviews samples, gates cleanup, simulates removal, and rejects differing copies', async t => {
+  const path = require('node:path'), os = require('node:os');
+  const {execFileSync} = require('node:child_process');
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), 'filerang-hosted-test-'));
+  t.after(() => fs.rmSync(output, {recursive:true, force:true}));
+  execFileSync(process.execPath, [path.join(__dirname,'build-hosted-demo.js'),output]);
+  const elements = new Map();
+  function element() {return {value:'',checked:false,disabled:false,hidden:false,textContent:'',dataset:{},children:[],replaceChildren(...c){this.children=c;},append(...c){this.children.push(...c);},setAttribute(k,v){this[k]=v;}};}
+  const get = id => {if (!elements.has(id)) elements.set(id,element()); return elements.get(id);};
+  const data = JSON.parse(fs.readFileSync(path.join(output,'demo-data.json'),'utf8'));
+  const network = [];
+  const context = vm.createContext({Response,crypto,location:{reload(){}},document:{getElementById:get,createElement:element},navigator:{}});
+  context.window = context;
+  context.addEventListener = () => {};
+  context.fetch = async url => {network.push(url); assert.equal(url,'/demo-data.json'); return new Response(JSON.stringify(data));};
+  vm.runInContext(fs.readFileSync(require.resolve('./hosted-demo'),'utf8'),context);
+  vm.runInContext(fs.readFileSync(path.join(output,'webapp.js'),'utf8'),context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(get('inventory').children.length,6);
+  await get('download-list').children[0].onclick(); await get('candidate-list').children[0].onclick();
+  assert.equal(get('recycle').disabled,true);
+  get('real-recognize').checked=true; get('real-confidence').value='Confident'; get('real-confidence').onchange(); get('real-confirm').onclick();
+  get('recycle-approve').checked=true; get('recycle-approve').onchange(); assert.equal(get('recycle').disabled,false);
+  await get('recycle').onclick(); assert.equal(get('inventory').children.length,5); assert.match(get('app-status').textContent,/No real files/);
+  await get('download-list').children[0].onclick(); await get('candidate-list').children[0].onclick();
+  assert.equal(get('recycle').disabled,true); assert.ok(get('changes').children.length > 0);
+  get('real-recognize').checked=true; get('real-confidence').value='Confident'; get('real-confidence').onchange(); get('real-confirm').onclick();
+  assert.equal(get('recycle-approve').disabled,true);
+  const response = await context.fetch('/api/workspace/recycle',{body:JSON.stringify({ticket:'invalid',confirm:true})}); assert.equal(response.status,400);
+  assert.deepEqual(network,['/demo-data.json']);
+});

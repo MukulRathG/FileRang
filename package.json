@@ -5,6 +5,11 @@
   "description": "Local Downloads review webapp with evidence-gated Gemini analysis",
   "engines": {"node": ">=20"},
   "scripts": {
+    "build": "node prototype/build-hosted-demo.js dist",
+    "build:demo": "node prototype/build-hosted-demo.js",
+    "preview:demo": "node prototype/serve-demo.js",
+    "prepare:vercel": "node prototype/prepare-vercel-demo.js",
+    "test:demo": "node --test prototype/test-hosted-demo.js prototype/test-render-guide.js prototype/test-demo-release.js",
     "start": "node prototype/lookup-server.js",
     "start:live": "node prototype/start-live.js",
     "test": "node --test prototype/test-abstention-v2.js prototype/test-identity-v3-1.js prototype/test-identity-v3.js prototype/test-lookup-server.js prototype/test-lookup-ui.js prototype/test-model-evaluation.js prototype/test-local-files.js prototype/test-webapp.js",

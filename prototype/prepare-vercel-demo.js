@@ -1,0 +1,15 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const {execFileSync} = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+const output = path.join(root, 'artifacts', 'vercel-demo');
+execFileSync(process.execPath, [path.join(__dirname, 'build-hosted-demo.js'), output], {stdio:'inherit'});
+const config = JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8'));
+config.buildCommand = '';
+config.installCommand = '';
+config.outputDirectory = '.';
+fs.writeFileSync(path.join(output, 'vercel.json'), JSON.stringify(config,null,2)+'\n');
+const expected = new Set(['USER-GUIDE.md','demo-data.json','guide.html','hosted-demo.js','icon.svg','index.html','lookup-ui.css','release.json','webapp.css','webapp.js','vercel.json','.vercel','.vercelignore']);
+for (const file of fs.readdirSync(output)) if (!expected.has(file)) throw new Error('Unexpected file in static deployment bundle: '+file);
+console.log('Static Vercel deployment bundle: '+output);
