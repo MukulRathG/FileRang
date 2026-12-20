@@ -1,0 +1,23 @@
+name: V2 user files checks
+on:
+  push:
+    branches: [codex/v2-user-files]
+  pull_request:
+    paths: ['v2/**', 'package*.json', '.github/workflows/v2-ci.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test && npm run test:demo && npm run test:v2 && npm run build:v2
+      - run: npx playwright install --with-deps chrome
+      - run: |
+          npm run preview:v2 > /tmp/filerang-v2.log 2>&1 &
+          npm run test:v2:browser

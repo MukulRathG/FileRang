@@ -1,0 +1,13 @@
+const {chromium}=require('@playwright/test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{zipSync,strToU8}=require('fflate');
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});try{const page=await browser.newPage();await page.goto('http://localhost:4338');
+const work=async(data)=>page.evaluate(async data=>await new Promise(resolve=>{const w=new Worker('./worker.mjs',{type:'module'});w.onmessage=e=>{w.terminate();resolve(e.data);};const rec=r=>({file:new File([new Uint8Array(r.bytes)],r.name),entry:r.entry,index:0});w.postMessage({type:'compare',a:rec(data.a),b:rec(data.b)});}),data);
+const direct=text=>({name:'a.txt',bytes:[...strToU8(text)]});
+const {zipEntries}=await import('./core.mjs');
+const bytes=zipSync({'a.txt':strToU8('hello')});const entry=zipEntries(bytes)[0];bytes[entry.dataOffset]^=0xff;
+assert.match((await work({a:direct('hello'),b:{name:'bad.zip',bytes:[...bytes],entry}})).error,/integrity|invalid|unexpected/i);
+const bomb=zipSync({'bomb.txt':new Uint8Array(13*1024*1024).fill(65)});const view=new DataView(bomb.buffer);for(let i=0;i<bomb.length-46;i++)if(view.getUint32(i,true)===0x02014b50)view.setUint32(i+24,1,true);const bombEntry=zipEntries(bomb)[0];assert.match((await work({a:direct('a'),b:{name:'bomb.zip',bytes:[...bomb],entry:bombEntry}})).error,/exceeds 12 MiB/);
+assert.equal((await work({a:direct('a\r\n'),b:direct('a\n')})).identical,false);
+assert.match((await work({a:direct('\n'.repeat(100000)),b:direct('a')})).error,/100,000/);
+const dir=path.resolve('artifacts/v2-synthetic-folder');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'backup.txt'),'folder synthetic');await page.locator('#folder').setInputFiles(dir);await page.waitForFunction(()=>document.querySelector('#right').options.length===1);await page.locator('#notes').setInputFiles({name:'note.txt',mimeType:'text/plain',buffer:Buffer.from('folder synthetic')});await page.locator('#compare').click();await page.getByRole('heading',{name:'Byte-identical',exact:true}).waitFor();
+await page.locator('#compare').click();await page.locator('#cancel').click();await page.waitForTimeout(200);assert.equal(await page.locator('#status').textContent(),'Cancelled.');
+console.log('PASS browser worker: folder comparison, integrity failure, forged ZIP expansion bound, byte line-ending distinction, line bound, cancellation');}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1);});

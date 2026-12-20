@@ -1,0 +1,3 @@
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+http.createServer((req,res)=>{const name=req.url==='/'?'index.html':req.url.slice(1);if(!/^[\w.-]+$/.test(name)){res.writeHead(404).end();return;}const file=path.join(__dirname,name);if(!fs.existsSync(file)){res.writeHead(404).end();return;}res.setHeader('Content-Type',name.endsWith('.mjs')?'text/javascript':name.endsWith('.css')?'text/css':name.endsWith('.html')?'text/html':'text/plain');const config=require('./vercel.json');for(const h of config.headers[0].headers)res.setHeader(h.key,h.value);res.end(fs.readFileSync(file));}).listen(4338,'0.0.0.0');
+

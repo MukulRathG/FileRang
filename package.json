@@ -3,9 +3,15 @@
   "version": "0.2.0",
   "private": true,
   "description": "Local Downloads review webapp with evidence-gated Gemini analysis",
-  "engines": {"node": ">=20"},
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node prototype/build-hosted-demo.js dist",
+    "build:v2": "node v2/build.cjs",
+    "preview:v2": "node v2/serve.cjs",
+    "test:v2": "node --test v2/test.mjs",
+    "test:v2:browser": "node v2/browser-test.cjs && node v2/worker-browser-test.cjs",
     "build:demo": "node prototype/build-hosted-demo.js",
     "preview:demo": "node prototype/serve-demo.js",
     "prepare:vercel": "node prototype/prepare-vercel-demo.js",
@@ -14,5 +20,11 @@
     "start:live": "node prototype/start-live.js",
     "test": "node --test prototype/test-abstention-v2.js prototype/test-identity-v3-1.js prototype/test-identity-v3.js prototype/test-lookup-server.js prototype/test-lookup-ui.js prototype/test-model-evaluation.js prototype/test-local-files.js prototype/test-webapp.js",
     "package": "node prototype/package-webapp.js"
+  },
+  "dependencies": {
+    "fflate": "0.8.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }
